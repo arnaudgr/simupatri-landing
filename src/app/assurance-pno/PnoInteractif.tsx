@@ -238,6 +238,13 @@ export default function PnoInteractif() {
                     onChange={(e) => setPrime(e.target.value)}
                     className={inputClass}
                   />
+                  {r && (
+                    <a href="#resultat-pno" className="lg:hidden mt-2 inline-block text-sm font-semibold text-secondary">
+                      {r.economie.haute > 0
+                        ? `Économie potentielle : ${euros(r.economie.basse)} à ${euros(r.economie.haute)} / an ↓`
+                        : "Pas d'économie apparente : voir le détail ↓"}
+                    </a>
+                  )}
                 </Champ>
               </div>
 
@@ -316,7 +323,7 @@ export default function PnoInteractif() {
             </form>
 
             {/* Résultat */}
-            <aside className="lg:col-span-2 lg:sticky lg:top-24" aria-live="polite">
+            <aside id="resultat-pno" className="lg:col-span-2 lg:sticky lg:top-24 scroll-mt-24" aria-live="polite">
               <div className="bg-primary text-white rounded-2xl p-6 sm:p-8 shadow-lg">
                 <p className="text-xs uppercase tracking-wider text-white/60 font-semibold mb-4">Résultat indicatif</p>
                 {calcul.erreur && <p className="text-accent-orange">{calcul.erreur}</p>}
@@ -355,7 +362,9 @@ export default function PnoInteractif() {
                       </p>
                     )}
                     <p className="text-sm font-semibold text-white border-t border-white/15 pt-4">
-                      Une étude personnalisée est nécessaire pour confirmer cette économie.
+                      {r.economie.haute > 0
+                        ? "Une étude personnalisée est nécessaire pour confirmer cette économie."
+                        : "Une étude personnalisée reste utile pour vérifier que vos garanties sont adaptées."}
                     </p>
                   </>
                 )}
