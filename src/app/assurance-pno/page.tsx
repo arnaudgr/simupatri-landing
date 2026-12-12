@@ -163,7 +163,8 @@ export default function AssurancePnoPage() {
             <a href={`mailto:${COURTIER.email}`} className="text-secondary hover:underline">
               {COURTIER.email}
             </a>
-            .{COURTIER.mediateur && <> Médiation&nbsp;: {COURTIER.mediateur}.</>} Autorité de contrôle&nbsp;: ACPR, 4
+            , avec un accusé de réception sous {COURTIER.delaiAccuseReception} et une réponse sous {COURTIER.delaiReponse}.
+            {COURTIER.mediateur && <> En l&apos;absence de réponse satisfaisante, médiateur de la consommation&nbsp;: {COURTIER.mediateur}.</>} Autorité de contrôle&nbsp;: ACPR, 4
             place de Budapest, CS 92459, 75436 Paris Cedex 09.
           </p>
         </div>
