@@ -286,8 +286,11 @@ export default function Home() {
           <span>
             &copy; {new Date().getFullYear()} Simupatri. Tous droits reserves.
           </span>
-          <span>
-            Fait avec rigueur pour les investisseurs francais.
+          <span className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+            <span>Fait avec rigueur pour les investisseurs francais.</span>
+            <a href="/assurance-pno" className="text-white/70 hover:text-white underline-offset-4 hover:underline">
+              Propriétaire bailleur&nbsp;: votre assurance PNO est-elle trop chère&nbsp;?
+            </a>
           </span>
         </div>
       </footer>
